@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
   FaBuilding,
   FaCalendarAlt,
@@ -13,8 +14,30 @@ import {
   FaDownload,
   FaPrint,
 } from "react-icons/fa";
+import { downloadReceiptAsPdf } from "@/utils/downloadReceiptPdf";
+import toast from "react-hot-toast";
 
 export default function ReceiptCard({ receipt }) {
+  const cardRef = useRef(null);
+  const [downloading, setDownloading] = useState(false);
+
+  async function handleDownload() {
+    if (!cardRef.current) return;
+
+    try {
+      setDownloading(true);
+      await downloadReceiptAsPdf(
+        cardRef.current,
+        `receipt-${receipt.receiptNo}`
+      );
+      toast.success("Receipt PDF generated successfully.");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to generate PDF.");
+    } finally {
+      setDownloading(false);
+    }
+  }
   if (!receipt) {
     return (
       <div className="rounded-xl bg-white p-10 text-center shadow-lg">
@@ -30,7 +53,10 @@ export default function ReceiptCard({ receipt }) {
   }
 
   return (
-    <div className="mx-auto max-w-4xl rounded-xl border border-gray-300 bg-white shadow-xl">
+    <div
+      ref={cardRef}
+      className="mx-auto max-w-4xl rounded-xl border border-gray-300 bg-white shadow-xl"
+    >
 
       {/* Header */}
 
@@ -339,27 +365,29 @@ export default function ReceiptCard({ receipt }) {
 
       {/* Buttons */}
 
-      <div className="flex flex-col gap-4 p-8 md:flex-row">
+      <div className="flex flex-col gap-4 p-8 md:flex-row" data-html2canvas-ignore="true">
+
+        <button
+          type="button"
+          onClick={handleDownload}
+          disabled={downloading}
+          className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400"
+        >
+          <FaDownload />
+          {downloading ? "Preparing PDF..." : "Download Rendered PDF"}
+        </button>
 
         {receipt.pdfUrl ? (
           <a
             href={receipt.pdfUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+            className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-slate-800 px-6 py-3 font-semibold text-white transition hover:bg-slate-900"
           >
             <FaDownload />
-            Download PDF
+            Download Uploaded PDF
           </a>
-        ) : (
-          <button
-            disabled
-            className="flex flex-1 cursor-not-allowed items-center justify-center gap-3 rounded-lg bg-slate-300 px-6 py-3 font-semibold text-white"
-          >
-            <FaDownload />
-            PDF Not Available
-          </button>
-        )}
+        ) : null}
 
         <button
           onClick={() => window.print()}

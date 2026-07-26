@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef, useState } from "react";
 import {
   FaBuilding,
   FaCalendarAlt,
@@ -10,8 +11,31 @@ import {
   FaSignature,
 } from "react-icons/fa";
 import { formatDate } from "@/utils/dateFormatter";
+import { downloadReceiptAsPdf } from "@/utils/downloadReceiptPdf";
+import toast from "react-hot-toast";
 
 export default function ReceiptPreview({ receipt }) {
+  const previewRef = useRef(null);
+  const [downloading, setDownloading] = useState(false);
+
+  async function handleDownload() {
+    if (!previewRef.current) return;
+
+    try {
+      setDownloading(true);
+      await downloadReceiptAsPdf(
+        previewRef.current,
+        `receipt-${receipt.receiptNo || "preview"}`
+      );
+      toast.success("Receipt PDF generated successfully.");
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to generate PDF.");
+    } finally {
+      setDownloading(false);
+    }
+  }
+
   if (!receipt) {
     return (
       <div className="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center shadow-lg">
@@ -27,7 +51,10 @@ export default function ReceiptPreview({ receipt }) {
   }
 
   return (
-    <div className="rounded-xl bg-white shadow-xl border border-gray-200 overflow-hidden">
+    <div
+      ref={previewRef}
+      className="rounded-xl bg-white shadow-xl border border-gray-200 overflow-hidden"
+    >
 
       <div className="bg-blue-700 text-white text-center py-6">
 
@@ -170,6 +197,17 @@ export default function ReceiptPreview({ receipt }) {
             </a>
           </div>
         ) : null}
+
+        <div className="mt-6 flex justify-end" data-html2canvas-ignore="true">
+          <button
+            type="button"
+            onClick={handleDownload}
+            disabled={downloading}
+            className="rounded-lg bg-slate-800 px-5 py-3 text-white font-semibold transition hover:bg-slate-900 disabled:cursor-not-allowed disabled:bg-slate-400"
+          >
+            {downloading ? "Preparing PDF..." : "Download Rendered PDF"}
+          </button>
+        </div>
 
         <div className="grid md:grid-cols-2 gap-8 mt-8">
 
