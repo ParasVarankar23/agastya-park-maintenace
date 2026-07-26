@@ -341,15 +341,25 @@ export default function ReceiptCard({ receipt }) {
 
       <div className="flex flex-col gap-4 p-8 md:flex-row">
 
-        <button
-          className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
-        >
-
-          <FaDownload />
-
-          Download PDF
-
-        </button>
+        {receipt.pdfUrl ? (
+          <a
+            href={receipt.pdfUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex flex-1 items-center justify-center gap-3 rounded-lg bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+          >
+            <FaDownload />
+            Download PDF
+          </a>
+        ) : (
+          <button
+            disabled
+            className="flex flex-1 cursor-not-allowed items-center justify-center gap-3 rounded-lg bg-slate-300 px-6 py-3 font-semibold text-white"
+          >
+            <FaDownload />
+            PDF Not Available
+          </button>
+        )}
 
         <button
           onClick={() => window.print()}

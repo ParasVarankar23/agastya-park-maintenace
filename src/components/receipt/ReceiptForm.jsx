@@ -8,12 +8,14 @@ import toast from "react-hot-toast";
 import Button from "@/components/common/Button";
 import Input from "@/components/common/Input";
 
-export default function ReceiptForm() {
+export default function ReceiptForm({ receipt, setReceipt }) {
   const {
     register,
     handleSubmit,
     reset,
-  } = useForm();
+  } = useForm({
+    defaultValues: receipt,
+  });
 
   const [loading, setLoading] = useState(false);
 
@@ -28,7 +30,8 @@ export default function ReceiptForm() {
 
       if (data.success) {
         toast.success("Receipt Generated Successfully");
-        reset();
+        setReceipt(data.receipt);
+        reset(data.receipt);
       } else {
         toast.error(data.message);
       }
@@ -56,26 +59,52 @@ export default function ReceiptForm() {
         <Input
           label="Member Name"
           placeholder="Enter Member Name"
-          {...register("memberName", { required: true })}
+          {...register("memberName", {
+            required: true,
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                memberName: e.target.value,
+              }),
+          })}
         />
 
         <Input
           label="Flat Number"
           placeholder="Enter Flat Number"
-          {...register("flatNo", { required: true })}
+          {...register("flatNo", {
+            required: true,
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                flatNo: e.target.value,
+              }),
+          })}
         />
 
         <Input
           label="Mobile Number"
           placeholder="9876543210"
-          {...register("mobile")}
+          {...register("mobile", {
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                mobile: e.target.value,
+              }),
+          })}
         />
 
         <Input
           label="Email"
           type="email"
           placeholder="abc@gmail.com"
-          {...register("email")}
+          {...register("email", {
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                email: e.target.value,
+              }),
+          })}
         />
 
         <div>
@@ -84,7 +113,13 @@ export default function ReceiptForm() {
           </label>
 
           <select
-            {...register("paymentFor")}
+            {...register("paymentFor", {
+              onChange: (e) =>
+                setReceipt({
+                  ...receipt,
+                  paymentFor: e.target.value,
+                }),
+            })}
             className="w-full rounded-lg border border-gray-300 px-4 py-3"
           >
             <option value="Maintenance">
@@ -112,7 +147,13 @@ export default function ReceiptForm() {
 
           <input
             type="month"
-            {...register("maintenanceMonth")}
+            {...register("maintenanceMonth", {
+              onChange: (e) =>
+                setReceipt({
+                  ...receipt,
+                  maintenanceMonth: e.target.value,
+                }),
+            })}
             className="w-full rounded-lg border border-gray-300 px-4 py-3"
           />
         </div>
@@ -121,7 +162,14 @@ export default function ReceiptForm() {
           label="Amount"
           type="number"
           placeholder="700"
-          {...register("amount", { required: true })}
+          {...register("amount", {
+            required: true,
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                amount: e.target.value,
+              }),
+          })}
         />
 
         <div>
@@ -130,7 +178,13 @@ export default function ReceiptForm() {
           </label>
 
           <select
-            {...register("paymentMode")}
+            {...register("paymentMode", {
+              onChange: (e) =>
+                setReceipt({
+                  ...receipt,
+                  paymentMode: e.target.value,
+                }),
+            })}
             className="w-full rounded-lg border border-gray-300 px-4 py-3"
           >
             <option value="Cash">Cash</option>
@@ -144,13 +198,25 @@ export default function ReceiptForm() {
         <Input
           label="Transaction ID"
           placeholder="Optional"
-          {...register("transactionId")}
+          {...register("transactionId", {
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                transactionId: e.target.value,
+              }),
+          })}
         />
 
         <Input
           label="Cheque Number"
           placeholder="Optional"
-          {...register("chequeNo")}
+          {...register("chequeNo", {
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                chequeNo: e.target.value,
+              }),
+          })}
         />
 
       </div>
@@ -163,7 +229,13 @@ export default function ReceiptForm() {
 
         <textarea
           rows="4"
-          {...register("remarks")}
+          {...register("remarks", {
+            onChange: (e) =>
+              setReceipt({
+                ...receipt,
+                remarks: e.target.value,
+              }),
+          })}
           className="w-full rounded-lg border border-gray-300 px-4 py-3"
           placeholder="Enter Remarks"
         />

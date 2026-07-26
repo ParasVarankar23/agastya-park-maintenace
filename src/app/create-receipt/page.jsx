@@ -20,6 +20,7 @@ export default function CreateReceiptPage() {
     transactionId: "",
     chequeNo: "",
     remarks: "",
+    pdfUrl: "",
   });
 
   return (

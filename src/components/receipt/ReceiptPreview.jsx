@@ -158,6 +158,19 @@ export default function ReceiptPreview({ receipt }) {
 
         </div>
 
+        {receipt.pdfUrl ? (
+          <div className="mt-6 flex justify-end">
+            <a
+              href={receipt.pdfUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-blue-600 px-5 py-3 text-white font-semibold transition hover:bg-blue-700"
+            >
+              Download PDF
+            </a>
+          </div>
+        ) : null}
+
         <div className="grid md:grid-cols-2 gap-8 mt-8">
 
           <div>
