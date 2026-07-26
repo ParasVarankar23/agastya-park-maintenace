@@ -9,9 +9,10 @@ export async function GET(request, { params }) {
 
         await connectDB();
 
+        const resolvedParams = await params;
         const receipt = await Receipt.findOne({
 
-            receiptNo: params.receiptNo
+            receiptNo: resolvedParams.receiptNo
 
         });
 

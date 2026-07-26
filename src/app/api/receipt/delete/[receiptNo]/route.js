@@ -22,7 +22,8 @@ export async function DELETE(request, { params }) {
 
     verifyToken(token);
 
-    const { receiptNo } = params;
+    const resolvedParams = await params;
+    const { receiptNo } = resolvedParams;
 
     const receipt = await Receipt.findOneAndDelete({ receiptNo });
 

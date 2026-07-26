@@ -6,14 +6,15 @@ import Receipt from "@/models/Receipt";
 
 export async function GET(
     request,
-    {params}
+    { params }
 ){
 
     try{
 
         await connectDB();
 
-        const receiptNo = String(params.receiptNo || "").trim();
+        const resolvedParams = await params;
+        const receiptNo = String(resolvedParams.receiptNo || "").trim();
 
     const receipt = await Receipt.findOne({
 
