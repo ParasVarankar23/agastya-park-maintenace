@@ -6,27 +6,7 @@ export default function Navbar() {
 
     return (
 
-        <header
-
-            className="
-
-            h-20
-
-            bg-white
-
-            shadow
-
-            px-8
-
-            flex
-
-            items-center
-
-            justify-between
-
-        "
-
-        >
+        <header className="h-20 bg-white shadow px-8 flex items-center justify-between">
 
             <div>
 

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-import { connectDB } from "@/lib/mongodb";
+import { connectDB } from "@/lib/connectDB";
 import Setting from "@/models/Setting";
 
 export async function PUT(request) {

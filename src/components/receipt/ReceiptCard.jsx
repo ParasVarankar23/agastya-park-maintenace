@@ -309,29 +309,31 @@ export default function ReceiptCard({ receipt }) {
 
           <div className="w-36 border-t pt-2 text-center">
 
-            Secretary Signature
+            Paras Varankar
 
           </div>
+
+          <p className="mt-2 text-sm text-gray-500">
+            Secretary Signature
+          </p>
 
         </div>
 
         <div className="flex flex-col items-center">
 
-          <div className="flex h-32 w-32 items-center justify-center rounded-full border-2 border-dashed">
+          <div className="h-32 w-32 overflow-hidden rounded-full border-2 border-dashed">
 
-            Society Stamp
+            <img
+              src="/stamp.jpeg"
+              alt="Society Stamp"
+              className="h-full w-full object-cover"
+            />
 
           </div>
 
+          <p className="mt-2 text-sm text-gray-500">Society Stamp</p>
+
         </div>
-
-      </div>
-
-      {/* Footer */}
-
-      <div className="border-t bg-slate-100 p-5 text-center text-sm text-gray-600">
-
-        This is a computer-generated receipt and does not require a physical signature.
 
       </div>
 

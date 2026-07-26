@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import axios from "axios";
 import toast from "react-hot-toast";
 
 import {
@@ -38,23 +37,27 @@ export default function Home() {
     try {
       setLoading(true);
 
-      const { data } = await axios.post(
-        "/api/auth/login",
-        form
-      );
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify(form),
+      });
+
+      const data = await response.json();
 
       if (data.success) {
         toast.success("Login Successful");
+        console.log(data);
 
-        router.push("/dashboard");
+        window.location.href = "/dashboard";
       } else {
         toast.error(data.message);
       }
     } catch (error) {
-      toast.error(
-        error?.response?.data?.message ||
-          "Login Failed"
-      );
+      toast.error("Login Failed");
     } finally {
       setLoading(false);
     }

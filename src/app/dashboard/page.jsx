@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import axios from "axios";
 
 import DashboardLayout from "@/components/layout/DashboardLayout";
 import DashboardCards from "@/components/dashboard/DashboardCards";
@@ -18,9 +17,16 @@ export default function DashboardPage() {
 
   async function checkLogin() {
     try {
-      await axios.get("/api/auth/me");
+      const response = await fetch("/api/auth/me", {
+        method: "GET",
+        credentials: "include",
+      });
+
+      if (!response.ok) {
+        throw new Error("Unauthorized");
+      }
     } catch {
-      router.push("/login");
+      router.replace("/");
     }
   }
 

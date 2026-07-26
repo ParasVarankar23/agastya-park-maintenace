@@ -12,19 +12,25 @@ export default function HistoryPage() {
   const [receipts, setReceipts] = useState([]);
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
+  const [page, setPage] = useState(1);
+  const [pages, setPages] = useState(1);
 
   useEffect(() => {
-    loadReceipts();
-  }, []);
+    loadReceipts(page);
+  }, [page]);
 
-  async function loadReceipts() {
+  async function loadReceipts(currentPage = 1) {
     try {
       setLoading(true);
 
-      const { data } = await axios.get("/api/receipt/history");
+      const { data } = await axios.get(
+        `/api/receipt/history?page=${currentPage}&limit=10`
+      );
 
       if (data.success) {
         setReceipts(data.receipts);
+        setPage(data.page);
+        setPages(data.pages);
       } else {
         toast.error(data.message);
       }
@@ -35,6 +41,30 @@ export default function HistoryPage() {
       );
     } finally {
       setLoading(false);
+    }
+  }
+
+  async function handleDelete(receiptNo) {
+    if (!confirm(`Delete receipt ${receiptNo}?`)) {
+      return;
+    }
+
+    try {
+      const { data } = await axios.delete(
+        `/api/receipt/delete/${receiptNo}`
+      );
+
+      if (data.success) {
+        toast.success(data.message);
+        loadReceipts();
+      } else {
+        toast.error(data.message);
+      }
+    } catch (error) {
+      toast.error(
+        error?.response?.data?.message ||
+          "Failed to delete receipt."
+      );
     }
   }
 
@@ -70,6 +100,10 @@ export default function HistoryPage() {
           receipts={receipts}
           search={search}
           setSearch={setSearch}
+          page={page}
+          pages={pages}
+          onChangePage={setPage}
+          onDelete={handleDelete}
         />
 
       </div>

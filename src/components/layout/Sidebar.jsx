@@ -70,45 +70,14 @@ export default function Sidebar() {
                     menus.map((item) => (
 
                         <Link
-
                             key={item.href}
-
                             href={item.href}
-
-                            className={`
-
-                                flex
-
-                                items-center
-
-                                gap-3
-
-                                px-6
-
-                                py-4
-
-                                transition
-
-                                ${pathname === item.href
-
-                                    ? "bg-blue-600"
-
-                                    : "hover:bg-slate-800"
-
-                                }
-
-                            `}
-
+                            className={`flex items-center gap-3 px-6 py-4 transition ${pathname === item.href ? "bg-blue-600" : "hover:bg-slate-800"}`}
                         >
-
                             <span className="text-lg">
-
                                 {item.icon}
-
                             </span>
-
                             {item.name}
-
                         </Link>
 
                     ))

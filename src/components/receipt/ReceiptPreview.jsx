@@ -9,6 +9,7 @@ import {
   FaQrcode,
   FaSignature,
 } from "react-icons/fa";
+import { formatDate } from "@/utils/dateFormatter";
 
 export default function ReceiptPreview({ receipt }) {
   if (!receipt) {
@@ -68,7 +69,7 @@ export default function ReceiptPreview({ receipt }) {
             </h3>
 
             <p className="font-bold">
-              {new Date().toLocaleDateString()}
+              {formatDate(new Date())}
             </p>
 
           </div>
@@ -259,19 +260,29 @@ export default function ReceiptPreview({ receipt }) {
 
             <div className="border-t pt-2">
 
-              Secretary Signature
+              Paras Varankar
 
             </div>
+
+            <p className="mt-1 text-sm text-gray-500">
+              Secretary Signature
+            </p>
 
           </div>
 
           <div className="text-center">
 
-            <div className="w-28 h-28 rounded-full border-2 border-dashed mx-auto flex items-center justify-center">
+            <div className="w-28 h-28 overflow-hidden rounded-full border-2 border-dashed mx-auto">
 
-              Society Stamp
+              <img
+                src="/stamp.jpeg"
+                alt="Society Stamp"
+                className="h-full w-full object-cover"
+              />
 
             </div>
+
+            <p className="mt-2 text-sm text-gray-500">Society Stamp</p>
 
           </div>
 

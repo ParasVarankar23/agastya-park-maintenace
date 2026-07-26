@@ -1,16 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import axios from "axios";
+import toast from "react-hot-toast";
 import {
   FaDownload,
   FaEye,
   FaSearch,
+  FaTrash,
 } from "react-icons/fa";
 
 export default function ReceiptTable({
   receipts = [],
   search = "",
   setSearch = () => {},
+  page = 1,
+  pages = 1,
+  onChangePage = () => {},
+  onDelete = () => {},
 }) {
   const filteredReceipts = receipts.filter((receipt) => {
     const keyword = search.toLowerCase();
@@ -166,6 +173,14 @@ export default function ReceiptTable({
                         <FaDownload />
                       </a>
 
+                      <button
+                        type="button"
+                        onClick={() => onDelete(receipt.receiptNo)}
+                        className="rounded-lg bg-red-500 p-3 text-white transition hover:bg-red-600"
+                        title="Delete Receipt"
+                      >
+                        <FaTrash />
+                      </button>
                     </div>
 
                   </td>
@@ -205,14 +220,38 @@ export default function ReceiptTable({
 
       {/* Footer */}
 
-      <div className="flex items-center justify-between border-t p-5">
+      <div className="flex flex-col gap-4 border-t p-5 md:flex-row md:items-center md:justify-between">
 
         <p className="text-sm text-gray-500">
           Total Records : <strong>{filteredReceipts.length}</strong>
         </p>
 
-        <div className="rounded-lg bg-slate-100 px-4 py-2 text-sm">
-          Agastya Park Receipt Management
+        <div className="flex flex-col items-end gap-3 md:flex-row md:items-center">
+          <div className="rounded-lg bg-slate-100 px-4 py-2 text-sm">
+            Agastya Park Receipt Management
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onChangePage(Math.max(1, page - 1))}
+              disabled={page === 1}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              Previous
+            </button>
+            <span className="text-sm text-gray-700">
+              Page {page} of {pages}
+            </span>
+            <button
+              type="button"
+              onClick={() => onChangePage(Math.min(pages, page + 1))}
+              disabled={page === pages}
+              className="rounded-lg bg-blue-600 px-4 py-2 text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+            >
+              Next
+            </button>
+          </div>
         </div>
 
       </div>

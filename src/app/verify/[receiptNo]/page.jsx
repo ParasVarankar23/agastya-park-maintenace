@@ -14,6 +14,7 @@ export default function VerifyReceiptPage() {
     const { receiptNo } = useParams();
 
     const [receipt, setReceipt] = useState(null);
+    const [searchReceiptNo, setSearchReceiptNo] = useState("");
 
     const [loading, setLoading] = useState(true);
 
@@ -21,6 +22,7 @@ export default function VerifyReceiptPage() {
 
         if (receiptNo) {
 
+            setSearchReceiptNo(receiptNo);
             loadReceipt();
 
         }
@@ -95,7 +97,7 @@ export default function VerifyReceiptPage() {
 
                     <p className="mt-4 text-gray-500">
 
-                        The receipt you are looking for does not exist.
+                        We could not find receipt <strong>{searchReceiptNo}</strong>.
 
                     </p>
 
